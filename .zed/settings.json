@@ -1,4 +1,6 @@
 {
+  "tab_size": 2,
+  "hard_tabs": false,
   "disable_ai": true,
   "languages": {
     "JavaScript": { "language_servers": ["biome", "vtsls", "wakatime"] },
@@ -10,7 +12,5 @@
     "JSONC": {
       "language_servers": ["biome", "!json-language-server", "wakatime"]
     }
-  },
-  "language_servers": ["biome", "vtsls", "wakatime"],
-  "vim_mode": true
+  }
 }
