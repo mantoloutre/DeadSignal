@@ -1,0 +1,16 @@
+{
+  "disable_ai": true,
+  "languages": {
+    "JavaScript": { "language_servers": ["biome", "vtsls", "wakatime"] },
+    "TypeScript": { "language_servers": ["biome", "vtsls", "wakatime"] },
+    "TSX": { "language_servers": ["biome", "vtsls", "wakatime"] },
+    "JSON": {
+      "language_servers": ["biome", "!json-language-server", "wakatime"]
+    },
+    "JSONC": {
+      "language_servers": ["biome", "!json-language-server", "wakatime"]
+    }
+  },
+  "language_servers": ["biome", "vtsls", "wakatime"],
+  "vim_mode": true
+}
