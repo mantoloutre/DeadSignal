@@ -67,6 +67,11 @@ export const ITEMS = {
     description:
       "its the memory module, you can check the log at a functioning console.",
   },
+  dsp_board: {
+    name: "dsp_board",
+    description: "the dsp board needed to repair the relay station B-02", //todo dont say that in description?
+    type: "tool",
+  },
 } as const satisfies Record<string, Item>;
 // exporting the type
 export type ItemId = keyof typeof ITEMS;

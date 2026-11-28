@@ -1,4 +1,5 @@
-import { printToTerminal } from "../../ui/dom.ts";
+import { printToTerminal, sleep } from "../../ui/dom.ts";
+import { queueQGMessage } from "../radioFrequency.ts";
 /**
  * TODO remove this function when everything is implemented
  */
@@ -44,4 +45,6 @@ export async function readDiagnostic(): Promise<void> {
       "clearing.",
     "alert",
   );
+  await sleep(2000);
+  await queueQGMessage("TELLING_FOR_THE_DSP_BOARD");
 }
