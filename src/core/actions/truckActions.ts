@@ -154,6 +154,21 @@ export async function openToolBoxTruckTrunkInit(): Promise<void> {
     doesThePlayerHasTheItem("duct_tape") &&
     doesThePlayerHasTheItem("adjustable_wrench")
   ) {
+    if (gameBridge.hasVisitedZone("RELAY_B02")) {
+      await printToTerminal(
+        "You take a good look into the toolbox, and the bottom looks weird. " +
+          "You had not realised when you first searched it that the toolbox " +
+          "had a foam bottom that wasn't even properly hidden, you just " +
+          "didn't mind it at first.",
+        "system",
+      );
+      await printToTerminal(
+        "You remove the styrofoam and there is a well packaged dsp-board, " +
+          "which you happily take.",
+        "action",
+      );
+      await addItemToInventory("dsp_board");
+    }
     await printToTerminal(
       "You look back in the toolbox, nothing is left in there.",
       "action",
