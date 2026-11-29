@@ -2,6 +2,12 @@
 
 [![License](https://img.shields.io/badge/License-BSD%203--Clause-blue.svg)](./LICENSE)<br>
 
+---
+
+project is on halt, sorry :c
+
+---
+
 Dead Signal is a simple story-driven text based game, but you can die, so be careful.
 The goal of the game is simple:
 : <details> <summary>!!!Spoiler warning!!!</summary>
