@@ -174,7 +174,7 @@ export async function goToExcavationCamp(): Promise<void> {
       "system",
     );
     await printToTerminal(
-      "The camp reach you before you reach it: a drill rig taller than " +
+      "The camp reaches you before you reach it: a drill rig taller than " +
         "anything should be up there, a half raised mast caught mid-climb, " +
         "and a crew truck parked where it stopped forever.",
       "system",
@@ -191,4 +191,30 @@ export async function goToExcavationCamp(): Promise<void> {
     );
   }
   await gameBridge.loadZone("EXCAVATION_CAMP");
+}
+/**
+ * handle going back to the summit from the excavation camp
+ * side of the ridge.
+ *
+ * contains no special dialog
+ * @todo add some dialog idk? or remove this todo
+ */
+export async function climbToSummitFromEcSide(): Promise<void> {
+  await printToTerminal(
+    "You climb back toward the summit of the ride.",
+    "action",
+  );
+  //TODO add some dialog idk?
+  await gameBridge.loadZone("SHATTERED_RIDGE_TOP");
+}
+/**
+ * handles going back down to outside first relay station
+ * from the summit of the ridge
+ */
+export async function goBackDownToA01FromRidgeSummit(): Promise<void> {
+  await printToTerminal(
+    "You go back down toward the relay station A-01",
+    "action",
+  );
+  await gameBridge.loadZone("RELAY_A01_OUTSIDE");
 }

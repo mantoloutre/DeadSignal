@@ -267,7 +267,15 @@ export const ZONES = {
       const actions: ZoneAction[] = [];
       //todo
       actions.push(zoneActions.SHATTERED_RIDGE_TOP_ACTIONS.TAKE_A_BREAK);
-
+      actions.push(zoneActions.SHATTERED_RIDGE_TOP_ACTIONS.GO_BACK_DOWN_A01);
+      actions.push(
+        zoneActions.SHATTERED_RIDGE_TOP_ACTIONS.FOLLOW_THE_PATH_DOWN_EC,
+      );
+      actions.push(zoneActions.SHATTERED_RIDGE_TOP_ACTIONS.INSPECT_FENCE);
+      actions.push(zoneActions.SHATTERED_RIDGE_TOP_ACTIONS.LISTEN_TO_STUFF);
+      actions.push(
+        zoneActions.SHATTERED_RIDGE_TOP_ACTIONS.LOOK_TOWARD_DIG_SITE,
+      );
       return actions;
     },
   },
@@ -289,7 +297,9 @@ export const ZONES = {
     description: "todo, the bottom of the ridge, on the excavation camp side",
     getActions: (): ZoneAction[] => {
       const actions: ZoneAction[] = [];
-      //todo
+      actions.push(zoneActions.SHATTERED_RIDGE_B02_ACTIONS.GO_EC);
+      actions.push(zoneActions.SHATTERED_RIDGE_B02_ACTIONS.GO_BACK_SUMMIT);
+      actions.push(zoneActions.SHATTERED_RIDGE_B02_ACTIONS.GO_RELAY_B02);
       return actions;
     },
   },
@@ -303,6 +313,11 @@ export const ZONES = {
       if (getFocus() === "FIRST_ENCOUNTER") {
       }
       //todo
+      actions.push(
+        zoneActions.RELAY_B02_OUTSIDE_ACTIONS.READ_STATION_DIAGNOSTIC,
+      );
+      actions.push(zoneActions.RELAY_B02_OUTSIDE_ACTIONS.OPEN_FUSE_LOCKER);
+      actions.push(zoneActions.RELAY_B02_OUTSIDE_ACTIONS.INSPECT_MARKS);
       return actions;
     },
   },
@@ -343,6 +358,10 @@ export const ZONES = {
     },
   },
 } as const satisfies Record<string, Zone>;
+/**
+ *  function to get the breaker panel actions for the first relay
+ * @returns returns the actionf for the breaker panel in the first relay
+ */
 function getBreakerPanelActions(): ZoneAction[] {
   const actions: ZoneAction[] = [];
   actions.push(zoneActions.BREAKER_PANEL_ACTIONS.CLOSE_BREAKER_PANEL);
@@ -353,7 +372,10 @@ function getBreakerPanelActions(): ZoneAction[] {
   //TODO do the actions
   return actions;
 }
-
+/**
+ * get the actions for the breaker panel inspection for the first relay
+ * @returns the breaker panel inspection for the first relay
+ */
 function getBreakerPanelInspectActions(): ZoneAction[] {
   const actions: ZoneAction[] = [];
   if (doesThePlayerHasTheItem("insulated_wirecutter")) {

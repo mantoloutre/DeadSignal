@@ -28,6 +28,12 @@ export async function inspectMarks(): Promise<void> {
     "log",
   );
 }
+/**
+ * handle the reading of the panel from the second relay
+ *
+ * this is here that the player learn that he need to have the dsp
+ * board from the truck toolbox
+ */
 export async function readDiagnostic(): Promise<void> {
   await printToTerminal("####################", "log");
   await printToTerminal("NODE B-02 - FIELD DIAGNOSTIC", "log");

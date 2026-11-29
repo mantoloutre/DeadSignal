@@ -45,7 +45,7 @@ export const SHATTERED_RIDGE_TOP_ACTIONS = {
   GO_BACK_DOWN_A01: {
     command: "down toward first relay",
     description: "go back down toward the first relay station",
-    execute: actionsFunc.nuhUh, //TODO load the damn thing
+    execute: actionsFunc.goBackDownToA01FromRidgeSummit, //TODO load the damn thing
   },
   LISTEN_TO_STUFF: {
     //TODO maybe remove this
@@ -53,7 +53,7 @@ export const SHATTERED_RIDGE_TOP_ACTIONS = {
     description:
       "take a second to admire the view " +
       "(also listen to what might be happening)",
-    execute: actionsFunc.nuhUh, //TODO do this
+    execute: actionsFunc.listenToWhatheverIsHappeningAtTheSummit, //TODO do this
     oneTime: true,
   },
 } as const satisfies Record<string, ZoneAction>;
@@ -61,16 +61,16 @@ export const SHATTERED_RIDGE_B02_ACTIONS = {
   GO_BACK_SUMMIT: {
     command: "climb to top",
     description: "climb back to the top of the ridge",
-    execute: actionsFunc.nuhUh, //TODO link the action
+    execute: actionsFunc.climbToSummitFromEcSide, //TODO link the action
   },
   GO_RELAY_B02: {
     command: "go Relay B-02",
     description: "go toward the relay b-02",
-    execute: actionsFunc.nuhUh, //TODO link the action
+    execute: actionsFunc.goToRelayB02FromB02FromRidgeSide, //TODO link the action
   },
   GO_EC: {
     command: "go excavation camp",
     description: "go to the excavation camp",
-    execute: actionsFunc.nuhUh, //TODO link the action
+    execute: actionsFunc.goToExcavationCamp, //TODO link the action
   },
 } as const satisfies Record<string, ZoneAction>;
