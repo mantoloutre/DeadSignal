@@ -1,5 +1,6 @@
 import { printToTerminal } from "../../ui/dom.ts";
 import { gameBridge } from "../gameBridge.ts";
+import { hasFlag } from "../gameState.ts";
 import { doesThePlayerHasTheItem } from "../inventory.ts";
 
 export async function nuhUh(): Promise<void> {
@@ -113,4 +114,64 @@ export async function inspectFenceBreach(): Promise<void> {
       "It's not yours.",
     "log",
   );
+}
+/**
+ * function to handle the action of going outside the station B-02
+ * from the Ridge excavation camp side
+ */
+export async function goToRelayB02FromB02FromRidgeSide(): Promise<void> {
+  if (hasFlag("RELAY_B02_ONLINE")) {
+    await printToTerminal(
+      "You start walking toward the station B-02.",
+      "action",
+    );
+  } else {
+    await printToTerminal(
+      "You start walking toward the station B-02 to get it back working. ",
+      "action",
+    );
+  }
+  if (!gameBridge.hasVisitedZone("RELAY_B02_OUTSIDE")) {
+    await printToTerminal(
+      "The path winds along the ridge wall, where a fat copper " +
+        "wire run along the path like a guide rope.",
+      "system",
+    );
+    await printToTerminal(
+      "After a bit of walking, the station is finally close. " +
+        "There is an equipment shelter at the base of the mast, half drifted over.",
+      "system",
+    );
+    await printToTerminal(
+      "Painted above the door: RELAY B-02 - 'AMPLIFIER' NODE - " +
+        "PROJECT PROMETHEUS ARRAY. Someone has crossed out 'COMMUNICATION' " +
+        "on the stencil and burned the correction with a torch.",
+      "log",
+    );
+    await printToTerminal(
+      "The hum here is different from the summit. Really louder & " +
+        "structured. Like the difference between wind and a voice clearing " +
+        "its throath.",
+      "alert",
+    );
+  }
+  await gameBridge.loadZone("RELAY_B02_OUTSIDE");
+}
+/**
+ * function to handle the action of going to the excavation camp
+ * from the Ridge excavation camp side
+ */
+export async function goToExcavationCamp(): Promise<void> {
+  if (!gameBridge.hasVisitedZone("EXCAVATION_CAMP")) {
+    await printToTerminal(
+      "You decide do go for the excavation camp, starting your walk.",
+      "action",
+    );
+  } else {
+    await printToTerminal(
+      "You decide do go for the excavation camp.",
+      "action",
+    );
+  }
+  await gameBridge.loadZone("RELAY_B02");
 }
