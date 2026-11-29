@@ -191,6 +191,8 @@ export async function handleFrequency() {
             await printToTerminal("Your radio does not emit any frequency anymore," +
                 " you can still receive incoming transmission", "system");
             break;
+        case FREQUENCY_REGISTRY.CREW_BLACKBOX.frequency:
+            await printToTerminal("its not done yet sorry...", "alert");
     }
 }
 /**

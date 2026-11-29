@@ -12,4 +12,9 @@ export const QG_MESSAGES = {
         "turn back on the auxiliary relay, he also did shut them down. Get moving.",
     TOLD_ABOUT_NOTE: "Nonsense! We don't leave in a fantasy here, there's nothing that's drawn to the " +
         "signal in this dead valley and monster don't exist.",
+    ORDER_AFTER_ACTIVATING_A01: "Technician 4-Echo, carrier feed from Relay A-01 is confirmed online. " +
+        "Proceed over the ridge and restore Relay B-02, the eastern " +
+        "amplifier.",
+    TELLING_FOR_THE_DSP_BOARD: "Technician 4-Echo, if you need a dsp board, there should be one in the truck's " +
+        "toolbox under the styrofoam.",
 };

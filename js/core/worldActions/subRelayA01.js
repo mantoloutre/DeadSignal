@@ -16,6 +16,11 @@ export const RELAY_A01_OUTSIDE_ACTIONS = {
         description: "go back to the direction sign",
         execute: actionsFunc.goBackToDirectionSign,
     },
+    GO_TO_RIDGE: {
+        command: "walk toward ridge",
+        description: "walk toward the ridge",
+        execute: actionsFunc.nuhUh, //todo
+    },
 };
 export const RELAY_A01_ACTIONS = {
     GO_OUTSIDE_BUNKER: {
@@ -40,6 +45,7 @@ export const REPAIR_CONNECTION = {
         command: "try Wirecutter",
         description: "try to link both ends of the link using the wire cutter as a `bridge` for the electricity",
         execute: actionsFunc.tryWithWireCutter,
+        oneTime: true,
     },
     //At this point in game if player doesn't have either crowbar or duct tape well he's
     //blocked until he gets one of the two ( he should have it )
@@ -47,6 +53,13 @@ export const REPAIR_CONNECTION = {
         command: "try duct tape",
         description: "try to join the two end of the wire with duct tape",
         execute: actionsFunc.tryWithDuctTape,
+        oneTime: true,
+    },
+    TRY_CROWBAR: {
+        command: "try crowbar",
+        description: "try with crowbar and a bit of duct tape if you have some.",
+        execute: actionsFunc.tryWithCrowbar,
+        oneTime: true,
     },
 };
 export const BREAKER_PANEL_ACTIONS = {

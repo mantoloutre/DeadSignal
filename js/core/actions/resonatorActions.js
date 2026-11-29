@@ -228,10 +228,10 @@ async function switchCaseOutsideFirstRelayStation() {
     switch (currentState.currentFrequency) {
         case FREQUENCY_REGISTRY.THE_RESONATOR.frequency:
             //todo do the case
+            await choseToAnswerItOutsideRelayA01();
             break;
         case FREQUENCY_REGISTRY.QG_FREQUENCY.frequency:
             //todo do the case
-            await choseToAwnserItOutsideRelayA01();
             break;
         case FREQUENCY_REGISTRY.RADIO_RECEIVE_ONLY.frequency:
             //todo do the case
@@ -266,6 +266,9 @@ async function switchCaseInsideFirstRelayStation() {
 }
 async function choseToTurnOffRadioInsideBunkerA01() {
     //todo
+    await printToTerminal("sorry, i have not done this yet...", "alert");
+    await printToTerminal("i dont want to soft lock you, so ill add survived first encounter ", "system");
+    addFlag("HAD_FIRST_ENCOUNTER");
 }
 async function choseToContactResonatorInsideBunkerA01() {
     //todo
@@ -276,6 +279,9 @@ async function choseToContactQGInsideBunkerA01() {
         "so you refer to those who might not know, even if you were not " +
         "supposed to contact them first.", "action");
     await printToTerminal("The hum stops right outside the door.", "alert");
+    await printToTerminal("not done yet sorry", "alert");
+    await die();
+    await printDeathMessage("this isn't done yet sorry");
 }
 async function choseToContactQGInsideShack() {
     await printToTerminal("You type in the QG frequency and call out, " +
@@ -365,7 +371,7 @@ async function choseToContactTheQGOutsideShack() {
     await printDeathMessage("You start feeling weird, something isn't right... and you're right...");
     await printDeathMessage("Frost bleeds outward across your visor as the gate checkpoint fades to black.");
 }
-async function choseToAwnserItOutsideRelayA01() {
+async function choseToAnswerItOutsideRelayA01() {
     await printToTerminal("You punch 940.700 on the radio and lift it up to see if you pickup " +
         "anything.", "action");
     await printToTerminal("It answers, But the reply doesn't come from your radio, it comes " +

@@ -2,7 +2,7 @@ import { Drawings, isDrawingPanelOpenOrNot, setIsOpenDrawingPanel, } from "../..
 import { drawingPanelPrintLine, getEl, makeCanvaAppearOrDisappear, printDrawing, printToTerminal, } from "../../ui/dom.js";
 import { gameBridge } from "../gameBridge.js";
 import { addFlag, currentState, hasFlag, setFocus } from "../gameState.js";
-import { doesThePlayerHasTheItem } from "../inventory.js";
+import { doesThePlayerHasTheItem, removeItemFromInventory, } from "../inventory.js";
 /*
 #############
 zone : BUNKER
@@ -153,16 +153,35 @@ export async function tryWithWireCutter() {
     addFlag("REPAIRED_CONNEXION_WITH_WIRECUTTER");
     currentState.relayA01BreakerPanel.wire1 = true;
     setFocus("BREAKER_PANEL");
+    removeItemFromInventory("insulated_wirecutter");
+}
+export async function tryWithCrowbar() {
+    if (doesThePlayerHasTheItem("duct_tape")) {
+        await printToTerminal("You take the crowbar and some duct tape and you stick it on the " +
+            "breakerPanel.", "action");
+        await printToTerminal("You then take both end of the wire and carefully link them using " +
+            "the metal from the crowbar.", "action");
+    }
+    else {
+        await printToTerminal("You take the crowbar and you do your best to make it stay " +
+            "in place even if you don't have any duct tape.", "action");
+        await printToTerminal("You then do you best to connect the two end of the wires " +
+            "together using the crowbar as a link for electricity.", "action");
+    } //todo maybe add another way to get a crowbar or a hallogan bar?
+    removeItemFromInventory("crowbar");
 }
 /**
- * pretty self-explanatory function
+ * get out of the focus of trying to repair the breaker panel connection
+ * loads back into the breaker panel general focus
  */
 export async function smtElseThanBreakerPanelConnection() {
     await drawingPanelPrintLine("You decide its better to not try to repair the connection yet.");
     setFocus("BREAKER_PANEL");
 }
 /**
- * self-explanatory function ( for the breaker panel )
+ * handles if the player want to repair the breaker's first interrupter
+ * connection with duct tape
+ * - requires player to have duct tape
  */
 export async function tryWithDuctTape() {
     await printToTerminal("You take both end of the wire and attach them with tape, " +
@@ -198,4 +217,7 @@ async function verifyDrawingPanelClosed() {
         return false;
     }
     return true;
+}
+export async function goToRidgeSummit() {
+    await printToTerminal("todo", "alert");
 }

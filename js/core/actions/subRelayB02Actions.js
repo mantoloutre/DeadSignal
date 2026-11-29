@@ -1,4 +1,5 @@
-import { printToTerminal } from "../../ui/dom.js";
+import { printToTerminal, sleep } from "../../ui/dom.js";
+import { queueQGMessage } from "../radioFrequency.js";
 /**
  * TODO remove this function when everything is implemented
  */
@@ -17,4 +18,24 @@ export async function inspectMarks() {
         "Shaking at the bottom.", "log");
     await printToTerminal("The last group has one extra mark. The sixth stroke trails " +
         "off the door like it was drawn falling.", "log");
+}
+/**
+ * handle the reading of the panel from the second relay
+ *
+ * this is here that the player learn that he need to have the dsp
+ * board from the truck toolbox
+ */
+export async function readDiagnostic() {
+    await printToTerminal("####################", "log");
+    await printToTerminal("NODE B-02 - FIELD DIAGNOSTIC", "log");
+    await printToTerminal("calibrator expension bay... empty. ", "log");
+    await printToTerminal("calibration sequence... not on file.", "log");
+    await printToTerminal("####################", "log");
+    await printToTerminal("Three failures. Three things standing between you and a " +
+        "live amplifier. You have a fuse-box keycard problem, a hardware " +
+        "problem and a knowledge problem", "system");
+    await printToTerminal("The mast above you creaks once in the dead air, like a throath " +
+        "clearing.", "alert");
+    await sleep(2000);
+    await queueQGMessage("TELLING_FOR_THE_DSP_BOARD");
 }

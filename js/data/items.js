@@ -54,4 +54,14 @@ export const ITEMS = {
         type: "tool",
         description: "its the memory module, you can check the log at a functioning console.",
     },
+    dsp_board: {
+        name: "dsp_board",
+        description: "the dsp board needed to repair the relay station B-02", //todo dont say that in description?
+        type: "consumable",
+    },
+    breaker_fuse: {
+        name: "beaker fuse",
+        description: "a fuse for a breaker panel",
+        type: "consumable",
+    },
 };

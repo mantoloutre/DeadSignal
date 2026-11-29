@@ -1,5 +1,6 @@
 import { printToTerminal } from "../../ui/dom.js";
 import { gameBridge } from "../gameBridge.js";
+import { hasFlag } from "../gameState.js";
 import { doesThePlayerHasTheItem } from "../inventory.js";
 export async function nuhUh() {
     await printToTerminal("this was not implemented... be patient thx!", "system");
@@ -38,7 +39,7 @@ export async function inspectTheBeautifulPieceOfRebarStickingOut() {
 /**
  * in short: admire the beautiful view. ( and touch the ground )
  */
-export async function listenToWhatheverIsHappeningAtTheSummit() {
+export async function listenToWhateverIsHappeningAtTheSummit() {
     if (doesThePlayerHasTheItem("winter_gloves")) {
         await printToTerminal("You take off one gloves and press your bare flat agaisnt the rock.", "action");
     }
@@ -64,4 +65,70 @@ export async function inspectFenceBreach() {
         "source of tension.' Something clearly left the site...", "system");
     await printToTerminal("Caught on the top barb: a scrap of orange tarp. crew colored. " +
         "It's not yours.", "log");
+}
+/**
+ * function to handle the action of going outside the station B-02
+ * from the Ridge excavation camp side
+ */
+export async function goToRelayB02FromB02FromRidgeSide() {
+    if (hasFlag("RELAY_B02_ONLINE")) {
+        await printToTerminal("You start walking toward the station B-02.", "action");
+    }
+    else {
+        await printToTerminal("You start walking toward the station B-02 to get it back working. ", "action");
+    }
+    if (!gameBridge.hasVisitedZone("RELAY_B02_OUTSIDE")) {
+        await printToTerminal("The path winds along the ridge wall, where a fat copper " +
+            "wire run along the path like a guide rope.", "system");
+        await printToTerminal("After a bit of walking, the station is finally close. " +
+            "There is an equipment shelter at the base of the mast, half drifted over.", "system");
+        await printToTerminal("Painted above the door: RELAY B-02 - 'AMPLIFIER' NODE - " +
+            "PROJECT PROMETHEUS ARRAY. Someone has crossed out 'COMMUNICATION' " +
+            "on the stencil and burned the correction with a torch.", "log");
+        await printToTerminal("The hum here is different from the summit. Really louder & " +
+            "structured. Like the difference between wind and a voice clearing " +
+            "its throath.", "alert");
+    }
+    await gameBridge.loadZone("RELAY_B02_OUTSIDE");
+}
+/**
+ * function to handle the action of going to the excavation camp
+ * from the Ridge excavation camp side
+ */
+export async function goToExcavationCamp() {
+    if (!gameBridge.hasVisitedZone("EXCAVATION_CAMP")) {
+        await printToTerminal("You decide do go for the excavation camp, starting your walk.", "action");
+        await printToTerminal("Halfway down, you understand why they roped in. The grade is " +
+            "near-vertical, the footing is ice-glazed rubble, and a fall here " +
+            "wouldn't stop until the camp floor.", "system");
+        await printToTerminal("The camp reaches you before you reach it: a drill rig taller than " +
+            "anything should be up there, a half raised mast caught mid-climb, " +
+            "and a crew truck parked where it stopped forever.", "system");
+        await printToTerminal("Nobody left a footprint in the snow around any of it. " +
+            "Whatever happened here, it finished cleanly.", "log");
+    }
+    else {
+        await printToTerminal("You decide do go for the excavation camp.", "action");
+    }
+    await gameBridge.loadZone("EXCAVATION_CAMP");
+}
+/**
+ * handle going back to the summit from the excavation camp
+ * side of the ridge.
+ *
+ * contains no special dialog
+ * @todo add some dialog idk? or remove this todo
+ */
+export async function climbToSummitFromEcSide() {
+    await printToTerminal("You climb back toward the summit of the ride.", "action");
+    //TODO add some dialog idk?
+    await gameBridge.loadZone("SHATTERED_RIDGE_TOP");
+}
+/**
+ * handles going back down to outside first relay station
+ * from the summit of the ridge
+ */
+export async function goBackDownToA01FromRidgeSummit() {
+    await printToTerminal("You go back down toward the relay station A-01", "action");
+    await gameBridge.loadZone("RELAY_A01_OUTSIDE");
 }

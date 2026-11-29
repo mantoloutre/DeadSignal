@@ -219,6 +219,11 @@ export const ZONES = {
             const actions = [];
             //todo
             actions.push(zoneActions.SHATTERED_RIDGE_TOP_ACTIONS.TAKE_A_BREAK);
+            actions.push(zoneActions.SHATTERED_RIDGE_TOP_ACTIONS.GO_BACK_DOWN_A01);
+            actions.push(zoneActions.SHATTERED_RIDGE_TOP_ACTIONS.FOLLOW_THE_PATH_DOWN_EC);
+            actions.push(zoneActions.SHATTERED_RIDGE_TOP_ACTIONS.INSPECT_FENCE);
+            actions.push(zoneActions.SHATTERED_RIDGE_TOP_ACTIONS.LISTEN_TO_STUFF);
+            actions.push(zoneActions.SHATTERED_RIDGE_TOP_ACTIONS.LOOK_TOWARD_DIG_SITE);
             return actions;
         },
     },
@@ -227,7 +232,11 @@ export const ZONES = {
         description: "todo, the bottom of the ridge, on the relay a01 side",
         getActions: () => {
             const actions = [];
-            //todo
+            //todo verify that this is all good
+            //todo maybe do the first encounter?
+            actions.push(zoneActions.SHATTERED_RIDGE_A01_ACTIONS.GO_TO_RELAY_A01);
+            actions.push(zoneActions.SHATTERED_RIDGE_A01_ACTIONS.CLIMB_TO_TOP);
+            actions.push(zoneActions.SHATTERED_RIDGE_A01_ACTIONS.INSPECT_REBAR);
             return actions;
         },
     },
@@ -236,11 +245,13 @@ export const ZONES = {
         description: "todo, the bottom of the ridge, on the excavation camp side",
         getActions: () => {
             const actions = [];
-            //todo
+            actions.push(zoneActions.SHATTERED_RIDGE_B02_ACTIONS.GO_EC);
+            actions.push(zoneActions.SHATTERED_RIDGE_B02_ACTIONS.GO_BACK_SUMMIT);
+            actions.push(zoneActions.SHATTERED_RIDGE_B02_ACTIONS.GO_RELAY_B02);
             return actions;
         },
     },
-    RELAY_B02: {
+    RELAY_B02_OUTSIDE: {
         name: "Relay B02 - OUTSIDE",
         description: //TODO i'm not sure if i like this description
         "A lattice antenna mast leans off its mounting bolts, " +
@@ -250,11 +261,14 @@ export const ZONES = {
             if (getFocus() === "FIRST_ENCOUNTER") {
             }
             //todo
+            actions.push(zoneActions.RELAY_B02_OUTSIDE_ACTIONS.READ_STATION_DIAGNOSTIC);
+            actions.push(zoneActions.RELAY_B02_OUTSIDE_ACTIONS.OPEN_FUSE_LOCKER);
+            actions.push(zoneActions.RELAY_B02_OUTSIDE_ACTIONS.INSPECT_MARKS);
             return actions;
         },
     },
-    RELAY_B02_OUTSIDE: {
-        name: "todo (b02-outside)",
+    RELAY_B02: {
+        name: "RELAY B-02 - MAST BASE",
         description: zoneInfo.relayB02OutsideDescription(),
         getActions: () => {
             const actions = [];
@@ -290,6 +304,10 @@ export const ZONES = {
         },
     },
 };
+/**
+ *  function to get the breaker panel actions for the first relay
+ * @returns returns the actionf for the breaker panel in the first relay
+ */
 function getBreakerPanelActions() {
     const actions = [];
     actions.push(zoneActions.BREAKER_PANEL_ACTIONS.CLOSE_BREAKER_PANEL);
@@ -300,6 +318,10 @@ function getBreakerPanelActions() {
     //TODO do the actions
     return actions;
 }
+/**
+ * get the actions for the breaker panel inspection for the first relay
+ * @returns the breaker panel inspection for the first relay
+ */
 function getBreakerPanelInspectActions() {
     const actions = [];
     if (doesThePlayerHasTheItem("insulated_wirecutter")) {
