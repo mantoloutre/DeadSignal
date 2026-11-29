@@ -167,11 +167,28 @@ export async function goToExcavationCamp(): Promise<void> {
       "You decide do go for the excavation camp, starting your walk.",
       "action",
     );
+    await printToTerminal(
+      "Halfway down, you understand why they roped in. The grade is " +
+        "near-vertical, the footing is ice-glazed rubble, and a fall here " +
+        "wouldn't stop until the camp floor.",
+      "system",
+    );
+    await printToTerminal(
+      "The camp reach you before you reach it: a drill rig taller than " +
+        "anything should be up there, a half raised mast caught mid-climb, " +
+        "and a crew truck parked where it stopped forever.",
+      "system",
+    );
+    await printToTerminal(
+      "Nobody left a footprint in the snow around any of it. " +
+        "Whatever happened here, it finished cleanly.",
+      "log",
+    );
   } else {
     await printToTerminal(
       "You decide do go for the excavation camp.",
       "action",
     );
   }
-  await gameBridge.loadZone("RELAY_B02");
+  await gameBridge.loadZone("EXCAVATION_CAMP");
 }
