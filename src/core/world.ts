@@ -276,7 +276,11 @@ export const ZONES = {
     description: "todo, the bottom of the ridge, on the relay a01 side",
     getActions: (): ZoneAction[] => {
       const actions: ZoneAction[] = [];
-      //todo
+      //todo verify that this is all good
+      //todo maybe do the first encounter?
+      actions.push(zoneActions.SHATTERED_RIDGE_A01_ACTIONS.GO_TO_RELAY_A01);
+      actions.push(zoneActions.SHATTERED_RIDGE_A01_ACTIONS.CLIMB_TO_TOP);
+      actions.push(zoneActions.SHATTERED_RIDGE_A01_ACTIONS.INSPECT_REBAR);
       return actions;
     },
   },
@@ -289,7 +293,7 @@ export const ZONES = {
       return actions;
     },
   },
-  RELAY_B02: {
+  RELAY_B02_OUTSIDE: {
     name: "Relay B02 - OUTSIDE",
     description: //TODO i'm not sure if i like this description
       "A lattice antenna mast leans off its mounting bolts, " +
@@ -302,7 +306,7 @@ export const ZONES = {
       return actions;
     },
   },
-  RELAY_B02_OUTSIDE: {
+  RELAY_B02: {
     name: "RELAY B-02 - MAST BASE",
     description: zoneInfo.relayB02OutsideDescription(),
     getActions: (): ZoneAction[] => {

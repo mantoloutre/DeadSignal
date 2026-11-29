@@ -235,7 +235,8 @@ export async function tryWithCrowbar(): Promise<void> {
 }
 
 /**
- * pretty self-explanatory function
+ * get out of the focus of trying to repair the breaker panel connection
+ * loads back into the breaker panel general focus
  */
 export async function smtElseThanBreakerPanelConnection(): Promise<void> {
   await drawingPanelPrintLine(
@@ -244,7 +245,9 @@ export async function smtElseThanBreakerPanelConnection(): Promise<void> {
   setFocus("BREAKER_PANEL");
 }
 /**
- * self-explanatory function ( for the breaker panel )
+ * handles if the player want to repair the breaker's first interrupter
+ * connection with duct tape
+ * - requires player to have duct tape
  */
 export async function tryWithDuctTape(): Promise<void> {
   await printToTerminal(

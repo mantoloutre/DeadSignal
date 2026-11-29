@@ -18,6 +18,11 @@ export const RELAY_A01_OUTSIDE_ACTIONS = {
     description: "go back to the direction sign",
     execute: actionsFunc.goBackToDirectionSign,
   },
+  GO_TO_RIDGE: {
+    command: "walk toward ridge",
+    description: "walk toward the ridge",
+    execute: actionsFunc.nuhUh, //todo
+  },
 } as const satisfies Record<string, ZoneAction>;
 export const RELAY_A01_ACTIONS = {
   GO_OUTSIDE_BUNKER: {
