@@ -70,7 +70,12 @@ export const ITEMS = {
   dsp_board: {
     name: "dsp_board",
     description: "the dsp board needed to repair the relay station B-02", //todo dont say that in description?
-    type: "tool",
+    type: "consumable",
+  },
+  breaker_fuse: {
+    name: "beaker fuse",
+    description: "a fuse for a breakre panel",
+    type: "consumable",
   },
 } as const satisfies Record<string, Item>;
 // exporting the type
