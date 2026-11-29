@@ -8,9 +8,9 @@ export const EXCAVATION_CAMP_TODO = {
     execute: actionsFunc.goBackToWatchpost,
   },
   WALK_BACK_UP: {
-    command: "walk back ridge top",
+    command: "walk back ridge ec side",
     description: "walk back toward the ridge",
-    execute: actionsFunc.nuhUh,
+    execute: actionsFunc.walkingBackUp,
   },
   INSPECT_CREW_TRUCK: {
     command: "inspect crew truck",

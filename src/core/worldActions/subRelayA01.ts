@@ -21,7 +21,7 @@ export const RELAY_A01_OUTSIDE_ACTIONS = {
   GO_TO_RIDGE: {
     command: "walk toward ridge",
     description: "walk toward the ridge",
-    execute: actionsFunc.nuhUh, //todo
+    execute: actionsFunc.goToRidgeA01Side,
   },
 } as const satisfies Record<string, ZoneAction>;
 export const RELAY_A01_ACTIONS = {

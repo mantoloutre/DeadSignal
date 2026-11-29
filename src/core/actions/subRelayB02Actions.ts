@@ -1,4 +1,5 @@
 import { printToTerminal, sleep } from "../../ui/dom.ts";
+import { gameBridge } from "../gameBridge.ts";
 import { queueQGMessage } from "../radioFrequency.ts";
 /**
  * TODO remove this function when everything is implemented
@@ -53,4 +54,8 @@ export async function readDiagnostic(): Promise<void> {
   );
   await sleep(2000);
   await queueQGMessage("TELLING_FOR_THE_DSP_BOARD");
+}
+export async function goBackEcSide(): Promise<void> {
+  await printToTerminal("Dialog not done, sorry", "alert");
+  await gameBridge.loadZone("SHATTERED_RIDGE_SIDE_EXCAVATION_CAMP");
 }

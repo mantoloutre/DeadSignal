@@ -3,7 +3,7 @@ import { gameBridge } from "../gameBridge.js";
 import { hasFlag } from "../gameState.js";
 import { doesThePlayerHasTheItem } from "../inventory.js";
 export async function nuhUh() {
-    await printToTerminal("this was not implemented... be patient thx!", "system");
+    await printToTerminal("this was not implemented... sorry!", "system");
 }
 /*
 #############################
@@ -23,6 +23,10 @@ export async function climbToSummitFromA01() {
     await printToTerminal("From somewhere far below, a single deep pulse rolls through " +
         "the rock and into your boots. Then quiet.", "log");
     await gameBridge.loadZone("SHATTERED_RIDGE_TOP");
+}
+export async function goToEcSideOfRidgeFromSummit() {
+    await printToTerminal("dialog not done yet, sorry", "alert");
+    await gameBridge.loadZone("SHATTERED_RIDGE_SIDE_EXCAVATION_CAMP");
 }
 //yes i know function name a uselessly long, but it isnt a game studio so i do wathever i want :3
 /**
@@ -130,5 +134,15 @@ export async function climbToSummitFromEcSide() {
  */
 export async function goBackDownToA01FromRidgeSummit() {
     await printToTerminal("You go back down toward the relay station A-01", "action");
+    //skips to outside first relay cuz going in between is not needed
     await gameBridge.loadZone("RELAY_A01_OUTSIDE");
+}
+export async function goBackToA01FromA01SideOfRidge() {
+    await printToTerminal("You go back down outside the relay station A-01", "action");
+    if (gameBridge.hasVisitedZone("SHATTERED_RIDGE_TOP")) {
+        await gameBridge.loadZone("SHATTERED_RIDGE_TOP");
+    }
+    else {
+        await gameBridge.loadZone("RELAY_A01_OUTSIDE");
+    }
 }

@@ -1,4 +1,5 @@
 import { printToTerminal, sleep } from "../../ui/dom.js";
+import { gameBridge } from "../gameBridge.js";
 import { queueQGMessage } from "../radioFrequency.js";
 /**
  * TODO remove this function when everything is implemented
@@ -38,4 +39,8 @@ export async function readDiagnostic() {
         "clearing.", "alert");
     await sleep(2000);
     await queueQGMessage("TELLING_FOR_THE_DSP_BOARD");
+}
+export async function goBackEcSide() {
+    await printToTerminal("Dialog not done, sorry", "alert");
+    await gameBridge.loadZone("SHATTERED_RIDGE_SIDE_EXCAVATION_CAMP");
 }

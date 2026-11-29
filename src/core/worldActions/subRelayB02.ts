@@ -5,7 +5,7 @@ export const RELAY_B02_OUTSIDE_ACTIONS = {
   INSPECT_MARKS: {
     command: "inspect mark",
     description: "inspect the tally marks",
-    execute: actionsFunc.nuhuh, //todo do this
+    execute: actionsFunc.inspectMarks, //todo do this
     oneTime: true,
   },
   OPEN_FUSE_LOCKER: {
@@ -17,12 +17,12 @@ export const RELAY_B02_OUTSIDE_ACTIONS = {
   READ_STATION_DIAGNOSTIC: {
     command: "read station diagnostic",
     description: "Read the diagnostic of the relay b-02",
-    execute: actionsFunc.nuhuh,
+    execute: actionsFunc.readDiagnostic,
     oneTime: true,
   },
   GO_BACK_RIDGE_SIDE_B02: {
-    command: "go ridge side.",
+    command: "go ridge side",
     description: "go back to the ridge side",
-    execute: actionsFunc.nuhuh,
+    execute: actionsFunc.goBackEcSide,
   },
 } as const satisfies Record<string, ZoneAction>;

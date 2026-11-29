@@ -250,10 +250,9 @@ export async function smtElseThanBreakerPanelConnection(): Promise<void> {
  * - requires player to have duct tape
  */
 export async function tryWithDuctTape(): Promise<void> {
-  await printToTerminal(
+  await drawingPanelPrintLine(
     "You take both end of the wire and attach them with tape, " +
       "connection is now up.",
-    "action",
   );
   addFlag("REPAIRED_CONNEXION_WITH_DUCT_TAPE");
   currentState.relayA01BreakerPanel.wire1 = true;
@@ -294,6 +293,7 @@ async function verifyDrawingPanelClosed(): Promise<boolean> {
   }
   return true;
 }
-export async function goToRidgeSummit(): Promise<void> {
-  await printToTerminal("todo", "alert");
+export async function goToRidgeA01Side(): Promise<void> {
+  await printToTerminal("this is not yet done, sorry", "alert");
+  await gameBridge.loadZone("SHATTERED_RIDGE_SIDE_A01");
 }

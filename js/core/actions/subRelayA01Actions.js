@@ -184,8 +184,8 @@ export async function smtElseThanBreakerPanelConnection() {
  * - requires player to have duct tape
  */
 export async function tryWithDuctTape() {
-    await printToTerminal("You take both end of the wire and attach them with tape, " +
-        "connection is now up.", "action");
+    await drawingPanelPrintLine("You take both end of the wire and attach them with tape, " +
+        "connection is now up.");
     addFlag("REPAIRED_CONNEXION_WITH_DUCT_TAPE");
     currentState.relayA01BreakerPanel.wire1 = true;
     setFocus("BREAKER_PANEL");
@@ -218,6 +218,7 @@ async function verifyDrawingPanelClosed() {
     }
     return true;
 }
-export async function goToRidgeSummit() {
-    await printToTerminal("todo", "alert");
+export async function goToRidgeA01Side() {
+    await printToTerminal("this is not yet done, sorry", "alert");
+    await gameBridge.loadZone("SHATTERED_RIDGE_SIDE_A01");
 }

@@ -14,7 +14,7 @@ export const SHATTERED_RIDGE_A01_ACTIONS = {
     GO_TO_RELAY_A01: {
         command: "go to relay A01",
         description: "go back to the relay A-01",
-        execute: actionsFunc.nuhUh, //TODO link the action
+        execute: actionsFunc.goBackToA01FromA01SideOfRidge, //TODO link the action
     },
 };
 export const SHATTERED_RIDGE_TOP_ACTIONS = {
@@ -38,19 +38,19 @@ export const SHATTERED_RIDGE_TOP_ACTIONS = {
     FOLLOW_THE_PATH_DOWN_EC: {
         command: "go down path toward EC",
         description: "walk down the path toward the excavation camp",
-        execute: actionsFunc.nuhUh, //TODO load the excavation camp
+        execute: actionsFunc.goToEcSideOfRidgeFromSummit,
     },
     GO_BACK_DOWN_A01: {
         command: "down toward first relay",
         description: "go back down toward the first relay station",
-        execute: actionsFunc.goBackDownToA01FromRidgeSummit, //TODO load the damn thing
+        execute: actionsFunc.goBackDownToA01FromRidgeSummit,
     },
     LISTEN_TO_STUFF: {
         //TODO maybe remove this
         command: "Admire the view", //aka listen to stuff
         description: "take a second to admire the view " +
             "(also listen to what might be happening)",
-        execute: actionsFunc.listenToWhateverIsHappeningAtTheSummit, //TODO do this
+        execute: actionsFunc.listenToWhateverIsHappeningAtTheSummit,
         oneTime: true,
     },
 };

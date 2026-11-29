@@ -232,6 +232,7 @@ export const ZONES = {
       actions.push(
         zoneActions.RELAY_A01_OUTSIDE_ACTIONS.BACK_TO_DIRECTION_SIGN,
       );
+      actions.push(zoneActions.RELAY_A01_OUTSIDE_ACTIONS.GO_TO_RIDGE);
       return actions;
     },
   },
@@ -318,6 +319,9 @@ export const ZONES = {
       );
       actions.push(zoneActions.RELAY_B02_OUTSIDE_ACTIONS.OPEN_FUSE_LOCKER);
       actions.push(zoneActions.RELAY_B02_OUTSIDE_ACTIONS.INSPECT_MARKS);
+      actions.push(
+        zoneActions.RELAY_B02_OUTSIDE_ACTIONS.GO_BACK_RIDGE_SIDE_B02,
+      );
       return actions;
     },
   },
@@ -354,6 +358,7 @@ export const ZONES = {
     getActions: (): ZoneAction[] => {
       const actions: ZoneAction[] = [];
       //todo
+      actions.push(zoneActions.EXCAVATION_CAMP_TODO.WALK_BACK_UP);
       return actions;
     },
   },

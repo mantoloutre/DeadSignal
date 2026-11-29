@@ -7,6 +7,11 @@ import { addDiscoveredFrequency } from "../radioFrequency.js";
 export async function nuhUh() {
     await printToTerminal("this was not implemented, sowy.", "system");
 }
+export async function walkingBackUp() {
+    await printToTerminal("You go back to the side of the ridge on the ec side", "action");
+    await printToTerminal("dialog not done, sorry...", "alert");
+    await gameBridge.loadZone("SHATTERED_RIDGE_SIDE_EXCAVATION_CAMP");
+}
 /**
  * function to handle going back to the watchpost
  */
