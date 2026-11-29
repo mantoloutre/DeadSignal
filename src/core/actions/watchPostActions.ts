@@ -5,7 +5,13 @@ import {
   printToTerminal,
 } from "../../ui/dom.js";
 import { gameBridge } from "../gameBridge.js";
-import { addFlag, addToInactiveList, hasFlag, setFocus } from "../gameState.js";
+import {
+  addFlag,
+  addToInactiveList,
+  hasFlag,
+  removeFlag,
+  setFocus,
+} from "../gameState.js";
 import { addItemToInventory, removeItemFromInventory } from "../inventory.js";
 import { addDiscoveredFrequency, queueQGMessage } from "../radioFrequency.js";
 /*
@@ -95,6 +101,7 @@ export async function takeMemoryModule(): Promise<void> {
     "action",
   );
   await addItemToInventory("robot_memory_module");
+  removeFlag("INSERTED_MEMORY_MODULE");
 }
 
 export async function turnOnTheMainConsole(): Promise<void> {
@@ -154,6 +161,8 @@ export async function listenRobotMemoryModule(): Promise<void> {
   await printToTerminal("13:04 - Attempt failed, access denied", "log");
   await printToTerminal("13:04 - Power failure. Unit going offline", "log");
   await addDiscoveredFrequency("THE_RESONATOR");
+  addFlag("LISTENED_MEMORY_MODULE");
+  addFlag("INSERTED_MEMORY_MODULE");
 }
 
 // search Keller's body

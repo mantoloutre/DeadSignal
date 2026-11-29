@@ -64,7 +64,7 @@ export async function inspectTheBeautifulPieceOfRebarStickingOut(): Promise<void
 /**
  * in short: admire the beautiful view. ( and touch the ground )
  */
-export async function listenToWhatheverIsHappeningAtTheSummit(): Promise<void> {
+export async function listenToWhateverIsHappeningAtTheSummit(): Promise<void> {
   if (doesThePlayerHasTheItem("winter_gloves")) {
     await printToTerminal(
       "You take off one gloves and press your bare flat agaisnt the rock.",

@@ -29,7 +29,7 @@ export const SHATTERED_RIDGE_TOP_ACTIONS = {
   TAKE_A_BREAK: {
     command: "sit & take break",
     description: "sit down for a minute and take a break",
-    execute: actionsFunc.listenToWhatheverIsHappeningAtTheSummit, //TODO do this make it actually be 1 minute
+    execute: actionsFunc.listenToWhateverIsHappeningAtTheSummit, //TODO do this make it actually be 1 minute
   },
   LOOK_TOWARD_DIG_SITE: {
     command: "look toward dig site",
@@ -53,7 +53,7 @@ export const SHATTERED_RIDGE_TOP_ACTIONS = {
     description:
       "take a second to admire the view " +
       "(also listen to what might be happening)",
-    execute: actionsFunc.listenToWhatheverIsHappeningAtTheSummit, //TODO do this
+    execute: actionsFunc.listenToWhateverIsHappeningAtTheSummit, //TODO do this
     oneTime: true,
   },
 } as const satisfies Record<string, ZoneAction>;

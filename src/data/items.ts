@@ -74,7 +74,7 @@ export const ITEMS = {
   },
   breaker_fuse: {
     name: "beaker fuse",
-    description: "a fuse for a breakre panel",
+    description: "a fuse for a breaker panel",
     type: "consumable",
   },
 } as const satisfies Record<string, Item>;
